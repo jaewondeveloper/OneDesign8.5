@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko" class="od85-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneDesign 8.5 — Demo</title>
+  <link rel="stylesheet" href="onedesign.css">
+  <style>
+  .demo-section {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 12px;
+    box-sizing: border-box;
+  }
+
+  .demo-section h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #767676;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .demo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+  }
+
+  .demo-center {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+  }
+  </style>
+</head>
+<body class="od85-page">
+
+  <div class="demo-section">
+    <h2>Loader</h2>
+    <div class="demo-center">
+      <od85-loader size="3" speed="3.2"></od85-loader>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Button</h2>
+    <div class="demo-center">
+      <od85-button>기본 버튼</od85-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Checkbox & Toggle</h2>
+    <div class="demo-row">
+      <od85-checkbox></od85-checkbox>
+      <od85-toggle></od85-toggle>
+    </div>
+  </div>
+
+  <header class="od85-header scrolled" id="demoHeader">
+    <button class="od85-back-btn" aria-label="뒤로가기">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <span class="od85-header-title">설정 데모</span>
+  </header>
+
+  <div class="od85-large-title-container">
+    <h1 class="od85-large-title">설정 데모</h1>
+  </div>
+
+  <main class="od85-container">
+    <div class="od85-card-group" id="firstCardGroup">
+      <button class="od85-card-item" type="button">
+        <div class="od85-item-content">
+          <span class="od85-item-title">알림</span>
+          <span class="od85-item-subtitle">잠금 화면, 상태 표시줄</span>
+        </div>
+      </button>
+      <button class="od85-card-item" type="button">
+        <div class="od85-item-content">
+          <span class="od85-item-title">사운드</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="od85-card-group">
+      <button class="od85-card-item" type="button">
+        <div class="od85-item-content">
+          <span class="od85-item-title">Wi-Fi</span>
+          <span class="od85-item-subtitle">연결됨</span>
+        </div>
+      </button>
+      <button class="od85-card-item" type="button">
+        <div class="od85-item-content">
+          <span class="od85-item-title">블루투스</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="od85-scroll-space-holder"></div>
+  </main>
+
+  <script src="onedesign.js"></script>
+  <script>
+    OneDesign.initOneDesign({ loadCss: false, settingsScroll: true });
+  </script>
+</body>
+</html>

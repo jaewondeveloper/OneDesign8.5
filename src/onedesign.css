@@ -1,0 +1,478 @@
+:root {
+  --od85-blue: #0381fe;
+  --od85-blue-hover: #0275e6;
+  --od85-blue-active: #0270dd;
+  --od85-toggle-on: #1e88ff;
+
+  --od85-bg: #f2f3f5;
+  --od85-bg-alt: #f5f6f8;
+  --od85-surface: #ffffff;
+  --od85-border: #eaeaea;
+  --od85-text: #1a1a1a;
+  --od85-text-muted: #767676;
+  --od85-checkbox-border: #b0b5bd;
+  --od85-checkbox-border-hover: #8a919e;
+  --od85-toggle-off: #c2c4c8;
+
+  --od85-radius-pill: 100px;
+  --od85-radius-card: 24px;
+
+  --od85-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --od85-max-width: 440px;
+
+  --od85-ease: cubic-bezier(0.2, 0, 0, 1);
+  --od85-ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+html.od85-page {
+  scroll-behavior: auto;
+}
+
+body.od85-page {
+  background-color: var(--od85-bg);
+  margin: 0;
+  padding: 0;
+  font-family: var(--od85-font);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-anchor: none;
+}
+
+.od85-header {
+  width: 100%;
+  max-width: var(--od85-max-width);
+  height: 64px;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color 0.25s ease;
+}
+
+.od85-header.scrolled:not(.compact) {
+  background-color: var(--od85-bg);
+}
+
+.od85-header.compact {
+  background-color: transparent;
+}
+
+.od85-back-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background-color: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    backdrop-filter 0.25s ease,
+    -webkit-backdrop-filter 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s var(--od85-ease-bounce);
+}
+
+.od85-header.compact .od85-back-btn {
+  background-color: rgba(242, 243, 245, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.od85-back-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--od85-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.od85-back-btn:active {
+  transform: scale(0.88);
+}
+
+.od85-header:not(.compact) .od85-back-btn:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.od85-header.compact .od85-back-btn:active {
+  background-color: rgba(242, 243, 245, 0.9);
+}
+
+.od85-header-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--od85-text);
+  margin-left: 8px;
+  letter-spacing: -0.3px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.od85-header.scrolled:not(.compact) .od85-header-title {
+  opacity: 1;
+}
+
+.od85-header.compact .od85-header-title {
+  opacity: 0;
+}
+
+.od85-large-title-container {
+  width: 100%;
+  max-width: var(--od85-max-width);
+  padding: 40px 24px 60px;
+  box-sizing: border-box;
+  background-color: var(--od85-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.25s ease;
+}
+
+.od85-large-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--od85-text);
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.od85-container {
+  width: 100%;
+  max-width: var(--od85-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.od85-card-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  border-radius: var(--od85-radius-card);
+}
+
+.od85-card-item {
+  position: relative;
+  width: 100%;
+  padding: 18px 24px;
+  border: none;
+  background-color: var(--od85-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.od85-item-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: none;
+  transition: transform 0.22s var(--od85-ease-bounce);
+  transform-origin: center center;
+}
+
+.od85-card-item:active .od85-item-content {
+  transform: scale(0.9);
+}
+
+.od85-card-group .od85-card-item:first-child {
+  border-top-left-radius: var(--od85-radius-card);
+  border-top-right-radius: var(--od85-radius-card);
+}
+
+.od85-card-group .od85-card-item:last-child {
+  border-bottom-left-radius: var(--od85-radius-card);
+  border-bottom-right-radius: var(--od85-radius-card);
+}
+
+.od85-card-group .od85-card-item:only-child {
+  border-radius: var(--od85-radius-card);
+}
+
+.od85-item-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--od85-text);
+  line-height: 1.3;
+}
+
+.od85-item-subtitle {
+  font-size: 13px;
+  color: var(--od85-text-muted);
+  margin-top: 4px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.od85-card-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background-color: var(--od85-border);
+}
+
+@media (hover: hover) {
+  .od85-card-item:hover {
+    background-color: #f9f9f9;
+  }
+}
+
+.od85-card-item::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 250%;
+  padding-bottom: 250%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.08);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.od85-card-item:active::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: od85-row-ripple 0.45s cubic-bezier(0.1, 0, 0.2, 1) forwards;
+  transition: opacity 0s;
+}
+
+@keyframes od85-row-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.od85-scroll-space-holder {
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.od85-btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 48px;
+  border-radius: var(--od85-radius-pill);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: var(--od85-blue);
+  color: #ffffff;
+  font-family: var(--od85-font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  transition: transform 0.28s var(--od85-ease), box-shadow 0.28s ease;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.od85-btn-primary::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 300%;
+  padding-bottom: 300%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.14);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .od85-btn-primary:hover {
+    background-color: var(--od85-blue-hover);
+  }
+}
+
+.od85-btn-primary:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.od85-btn-primary:active::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: od85-ripple-spread 0.45s cubic-bezier(0.1, 0, 0.2, 1) forwards;
+  transition: opacity 0s;
+}
+
+@keyframes od85-ripple-spread {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.od85-btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(3, 129, 254, 0.4);
+}
+
+.od85-checkbox-container {
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.od85-checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.od85-checkbox-circle {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: 2px solid var(--od85-checkbox-border);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.25s var(--od85-ease),
+    border-color 0.25s var(--od85-ease),
+    transform 0.15s var(--od85-ease);
+}
+
+@media (hover: hover) {
+  .od85-checkbox-container:hover .od85-checkbox-circle {
+    border-color: var(--od85-checkbox-border-hover);
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+
+  .od85-checkbox-container input:checked ~ .od85-checkbox-circle:hover {
+    background-color: var(--od85-blue-active);
+    border-color: var(--od85-blue-active);
+  }
+}
+
+.od85-checkbox-container:active .od85-checkbox-circle {
+  transform: scale(0.9);
+}
+
+.od85-checkbox-container input:checked ~ .od85-checkbox-circle {
+  background-color: var(--od85-blue);
+  border-color: var(--od85-blue);
+  animation: od85-circle-pop 0.3s var(--od85-ease);
+}
+
+.od85-checkbox-circle svg {
+  width: 13px;
+  height: 100%;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.22s cubic-bezier(0.3, 0, 0.2, 1) 0.03s;
+}
+
+.od85-checkbox-container input:checked ~ .od85-checkbox-circle svg {
+  stroke-dashoffset: 0;
+}
+
+.od85-checkbox-container input:focus-visible ~ .od85-checkbox-circle {
+  box-shadow: 0 0 0 3px rgba(3, 129, 254, 0.35);
+}
+
+@keyframes od85-circle-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.od85-toggle {
+  position: relative;
+  width: 58px;
+  height: 34px;
+}
+
+.od85-toggle input {
+  display: none;
+}
+
+.od85-toggle .od85-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--od85-toggle-off);
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.od85-toggle .od85-knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.od85-toggle.on .od85-slider {
+  background: var(--od85-toggle-on);
+}

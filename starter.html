@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" class="od85-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 웹앱</title>
+  <link rel="stylesheet" href="dist/onedesign.css">
+</head>
+<body class="od85-page">
+
+  <od85-button id="saveBtn">저장</od85-button>
+  <od85-checkbox id="agree"></od85-checkbox>
+  <od85-toggle id="notify"></od85-toggle>
+  <od85-loader size="2.5" speed="3"></od85-loader>
+
+  <script src="dist/onedesign.js"></script>
+  <script>
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      alert("저장됨");
+    });
+  </script>
+</body>
+</html>

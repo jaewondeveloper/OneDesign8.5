@@ -1,0 +1,25 @@
+:root {
+  --od85-blue: #0381fe;
+  --od85-blue-hover: #0275e6;
+  --od85-blue-active: #0270dd;
+  --od85-toggle-on: #1e88ff;
+
+  --od85-bg: #f2f3f5;
+  --od85-bg-alt: #f5f6f8;
+  --od85-surface: #ffffff;
+  --od85-border: #eaeaea;
+  --od85-text: #1a1a1a;
+  --od85-text-muted: #767676;
+  --od85-checkbox-border: #b0b5bd;
+  --od85-checkbox-border-hover: #8a919e;
+  --od85-toggle-off: #c2c4c8;
+
+  --od85-radius-pill: 100px;
+  --od85-radius-card: 24px;
+
+  --od85-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --od85-max-width: 440px;
+
+  --od85-ease: cubic-bezier(0.2, 0, 0, 1);
+  --od85-ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
